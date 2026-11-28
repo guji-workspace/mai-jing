@@ -5,3 +5,5 @@ id: 99k3i35yww
 glyph_lib:
   borrow:
     - {from: 995ejelvk0, scope: human+auto}
+  # 放行格回库（OCR 建议，2026-11-18）：补 match_ref 通道，每字最多 3 例
+  auto_backfill: {channels: [rare_ref, witness3, match_ref], cap: 3}
