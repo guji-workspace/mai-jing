@@ -15,3 +15,7 @@ __pycache__/
 *.pyc
 # 耗时记录
 perf/
+
+# 本机跑批产出（闸报告、切分体检图），数据在中心库，不进仓
+/reports/
+/seg-check/
