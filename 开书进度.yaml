@@ -1,0 +1,15 @@
+# 开书进度：本书开书流程的当前状态（格式见 guji-manager doc/01-开新书/开书全流程.md 第五节）
+# 只填能从本仓 README 与 经验/ 确认的事实；未确认的不填。会话换了读这份续上，改动随进度提交。
+book_id: 99k3i35yww
+title: 脈經（明翻刻宋嘉定何大任本，內閣文庫藏）
+ws_repo: guji-workspace/mai-jing
+vols: {total: 6, pages: 418, note: "册号 1–6，第 1 册已从 01 改名为 1（2026-11-28）"}
+reference: {source: "Kanripo SBCK（书级）；维基文库转录 corpus/maijing_wikisource.txt（README 记）", note: "第 2 册册 yaml 以补文本 corpus/maijing_kanripo_sbck_2.txt 覆盖 references（书库 v2）"}
+glyph_borrow: [995ejelvk0]
+approvals:
+  - {what: "db push（11-17／11-18 共三次）", by: 用户, on: "2026-11-17", scope: once}
+steps:
+  "1": {status: "v0.1 已出（11-20/21），网站人审后剩 19，第三步点校已做", note: "见 经验/开书经验.md"}
+  "2": {status: "迭代中", note: "cv 0.9.10 → 0.9.20，待审 588 → 561（A/B 到 546），见 经验/迭代经验-2026-11-27至11-30.md；出 v0.1 状态未在仓内确认"}
+  "3-6": {status: "未确认（仓内无记录）"}
+waiting_on: "README『进度』：切分核查 700 列需钉子、送审快审；正文没过闸约 25 页；第 9 冊缺页说核实"
