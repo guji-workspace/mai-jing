@@ -19,13 +19,13 @@ dashboard:
   steps: [done, doing, part, part, part, part, todo, todo]
   notes:
     - "册1 已跑完；册2 pipeline 已整册重跑"
-    - "册2 0.10.17 已标 main"
+    - "册2 0.10.19 已标 main"
     - "字形库借全唐文，另有本书刻例在攒"
     - "形近字判定在跑，册2 待审 350/15545"
     - "册1 已出 v0.1"
     - "册2 迭代中，快审页待标"
     - "字形库自检未开始"
     - "参校本对比未开始"
-  now: "等下一版带 #2482"
-  next: "开 ref_simplified_lib 补 6 格"
+  now: "册2 等人审/快审页标注"
+  next: "核老 50 需钉子列"
   block: ""
