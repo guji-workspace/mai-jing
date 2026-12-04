@@ -139,3 +139,4 @@ reference_profile:
 
 ## 记事
 
+- 2026-12-03T03:36:23Z ★ 标为 main
