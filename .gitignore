@@ -9,6 +9,8 @@ source/
 output/
 products/
 products_snap/
+# launch prepare 取包的沙箱（guji feedback launch prepare），可再取
+_launch_products/
 cache/
 binarized/
 __pycache__/
