@@ -21,3 +21,7 @@ perf/
 # 本机跑批产出（闸报告、切分体检图），数据在中心库，不进仓
 /reports/
 /seg-check/
+
+# seg pin 草稿与 seg_pins_check 输出（本机临时）
+seg-pin/
+seg_pins_check_out/
