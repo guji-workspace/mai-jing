@@ -1,0 +1,19 @@
+{
+ "id": "MJ-human-1201-llm",
+ "title": "MJ-human-1201-llm",
+ "step": "char_decide",
+ "kind": "confirm",
+ "book": null,
+ "transport": "server",
+ "url": null,
+ "shard": null,
+ "cards_ref": null,
+ "n_cards": 0,
+ "options": [],
+ "status": "harvested",
+ "created_at": 1796065277.705107,
+ "harvested_at": null,
+ "n_events": 82,
+ "n_consumed": 82,
+ "notes": "控制台直连裁决自动登记"
+}

@@ -1,0 +1,4 @@
+{"date": "2026-11-27", "evidence": ["not_text"], "instance_id": "1:58:11:20", "note": "审查卡片人裁：not_text", "origin": "human", "reason": "not_a_char", "round": "r2", "source_event": "evt_H-web-01-2026-11-27-2035-001-r0_000038"}
+{"date": "2026-11-30", "evidence": ["not_text"], "instance_id": "1:18:9:20a", "note": "审查卡片人裁：not_text", "origin": "human", "reason": "not_a_char", "round": "r2", "source_event": "evt_H-web-1-2026-11-30-0854_000010"}
+{"date": "2026-12-23", "evidence": ["figure", "unk=无法识别"], "instance_id": "1:14:9:16b", "note": "审查卡片人裁：无法识别字（无法识别）", "origin": "human", "reason": "figure", "round": "r2", "source_event": "evt_H-web-1-2026-12-23-0828_000001"}
+{"date": "2026-12-26", "evidence": ["damaged", "guess=而"], "instance_id": "3:38:7:17", "note": "审查卡片人裁：原图破损，最像「而」", "origin": "human", "reason": "damaged", "round": "r2", "source_event": "evt_H-web-3-2026-12-26-0359_000001"}

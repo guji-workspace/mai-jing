@@ -1,0 +1,102 @@
+# 《脈經》明翻刻宋嘉定何大任本（內閣文庫 303-0050），六冊共用。实测先验写在各册 yaml。
+book_id: 99k3i35yww
+book_title: 脈經
+book_edition: 明翻刻宋嘉定何大任本（內閣文庫藏）
+volume_width: 1          # 全书册数定位数（用户 11-27）
+edition: keben
+# 半叶十二行，行十九至二十二字（多二十），小注双行；待试跑实量后改
+expected_cols: 12
+chars_per_line: 20
+# 天头约占页高 13–15%，默认上框搜索带 0.15 不够（上框会落到纸边），实测 0.25 四页全对（2026-11-17，第1冊 dev_set）
+top_band_frac: 0.25
+# 参校本（2026-11-18 用户定 Kanripo 为主）：Kanripo KR3e0009 新刊王氏脈經（四部叢刊景元本），有小注、用字（脉爲隂絶虚）同底本，
+# 按半叶分行、小注右后左展开，只能 8-gram 对位；缺林億校定序。第 1 册放行 79.6%→88.7%。维基文库本留作低档备用（legacy 只读第一家）。
+references:
+  - {file: maijing_kanripo_sbck.txt, quality: best, label: kanripo, line_is_column: false, form: text, script: faithful, accuracy: mid, accuracy_evidence: "CV0 11-27 脉经 01 定字 9,599 格一致 99.667%，下限 99.397%"}
+  - {file: maijing_wikisource.txt, quality: low, label: wiki, line_is_column: false, form: text, accuracy: low}
+reference_profile: text
+# 书级代码（书仓 code/，guji-workspace/mai-jing tag k1，2026-11-18）：夹注噪点段否决门槛 500→200、小注段首尾按竖缝长
+seg_set: maijing
+code: 2
+# 先二值化（用户 11-18 定）：彩图墨层＋Otsu 二值（cv #1650），Step1 起都读二值页；第 2 册 12 页放行 1896→2144
+ink: {}
+# 2026-11-17：裁边内缩后，淡纸边不算墨（墨色阈 90，版框 22–47、字 30–100、纸边约 120）；
+params:
+  border_detect:
+    ink_threshold: 90
+    # 书口紧贴版框，网格模式把书口外沿当版框、书口圈进首／末列：外列宽过内列中位 1.12 倍就收外框线（cv #1670，GUJI-774）
+    grid_outer_trim: 1.12
+    # 网格模式插值补线在列距不匀的页整片错位、斜穿字（02 p15）：穿字分超 0.15 就试自由模式＋列距救援，好一倍才换（cv #1680，GUJI-774）
+    grid_free_fallback: 0.15
+    # 换线后重定外框线：外列空白窄条去线补对侧版框、网格模式也跑列宽均匀拟合、收外框线只收进字缝（cv #1688；02 p15/p24）
+    grid_outer_fix: true
+    # 书口条二值后成竖黑条、把外框吸到书口边（03 p42/p46）：探竖线前抹掉页边书口条，抹与不抹两版取优（cv #1706，GUJI-774）
+    edge_strip: true
+    # 【11-27 用户定：脈經开，已去掉 outer_bar/vline_track 的 false；79 页版面基准脈經 >5px 线 17→9；下游影响见下】旧：v0.9.2 起缺省开的两个版面开关本书关掉（11-27 第1册 11 页小样：都开送审 22→42、之家等切偏、放行字变 19；只关 vline_track 30；两个都关 25）
+    outer_bar: false   # 11-27 用户只开 vline_track，outer_bar 保持关（全唐文上它造成过钉子错位）
+    outer_scale: false   # 11-30 CV1：cv #2305 起缺省开（列距>220px 页），脉经 layout-gold 两张非正文空白页会多判右侧双框，本书关；写 false 不改指纹
+  column_warp:
+    edge_expand: 0.03        # 12-13 CV2 GUJI-788：列窗左沿切字（荆、淅、損等）；只对越界量够大的列外扩
+    edge_expand_min: 0.012   # cv v0.10.71（99fd413）；不开 side_cut_keep_blobs
+  # 脉经无抬头：天头空白会被当抬头多切一格（2026-11-17 第 1 册：要钉的列 152→93，放行 8671→8886）
+  column_geometry:   # 原写在旧名 column_gate: 下（开关清理 B0 12-23 改写）
+    max_raised_hint: 0
+  # 配书级代码 k1 的钩子 row_hooks.jiazhu_heads（第 1 册整册：放行 8886→8944，12 列漏认的双行小注拆对）
+  row_segment:
+    jiazhu_single_head: true
+    # 本书字宽（正文字墨跨度中位 0.79 列距），缺省 0.75 让左右结构字（肺脉謂師）被劈成 a/b：夹注跨度下限取 0.82（cv #1712，GUJI-774）
+    jiazhu_span_t: 0.82
+    # 雙行小注两行各切，并让书级 row_split 按小字字距分行（cv #1713，GUJI-774）
+    jiazhu_rows: true
+    roster_glyph_refine: true
+    alt_nojz: true
+    # YOLO 整列备选格（scripts/yolo_alt_cells.py gen 出表，按册 vol 分行；目前只有 01）：备选格优先（cv #1749）；01 送审 413→351
+    alt_cuts: corpus/maijing_yolo_alt_cells.jsonl
+    alt_cells_first: true
+    # 判官画布缩到 0.7（cv #1651）：本书字高≈156px 比判官训练集（≈110）大，不缩判官对 3/4 切点有异议
+    cut_judge_scale: 0.7
+    # 大分歧切点按相对门槛改选（cv #1664；第 2 册 17 页改 6 条全对，分歧 ≥1500 的切点 12→6）
+    adopt_rel: 0.15
+    # 上下字交错的切点修整串（史記 r76–r79 那套，A22 GUJI-774 建议；第 1 册 22 页看图约 10 处变好 1 处变坏）
+    cut_gap_guard: 0.08
+    cut_gap_keep_glyph: true
+    cut_free_seam: 0.35
+    cut_white_row: 0.35
+    cut_glyph_line: 0.35
+  align_ref:
+    alt_select: admit
+    alt_text_count_slack: 1   # 备选格数可比参照多／少 1（cv #1749）
+  seed_admit:
+    ruling_by_u: true   # CV0 11-25 u 收尾：裁定窗口键没中按字格永久编号 u 查（同殿本／史記／全唐文）；要 cv 含 #1848（dev a75ec02a，殿本 patch 线 v0.7.102 起）；本书没钉 cv，v0.9.0 不认这个键、先不生效，等 cv 下一版
+    alt_backed_gain: 1   # cv #1719：备选待审只少 1 格但背书多也换（01 10:2 則可）
+    alt_note_region: true   # 备选劈对小注时只按小注范围比（cv #1750/#1751）
+    no_ref_params: {solo_5b_cov: 0.95, solo_5b_min_n: 1}   # 无参校本页（册 page_kinds.no_ref）：序页刻例少，solo_5b 门槛放低（cv #1702/#1847，用户 11-19 定）
+    solo_5b_scope: no_ref   # 无参照放行只在无参照页（reference_profile kind:none／page_kinds.no_ref）及参校本自标缺字（〓／▣）的位（cv #1920 ef0ba56，Sheldon 11-26 定，CV0）；fold_ref_char 缺省 true 照用
+    # 11-29 协调者定（CV0/CV4 建议），第 2 册起生效、第 1 册不重跑：
+    replace_form: lib   # 参校本换字时放库里字形（cv 现有开关）
+    ref_simplified_veto_chars: ['万']   # 12-17 CV4（cv 0.11.25 起认）：原图繁体萬、参校简体万时不照录，转 R05 待审（2:28:8:4a）；粮 热 已在全局清单
+    follow_ref_skip_simplified: true   # 参校字纯简体、本格繁体时不照录（cv #2184，0.10.0 起认）
+    group_flow_review_img_need: ["zy"]   # 对位通道 zy 组要图像不反对才放（cv #2182，0.10.0 起认）
+    group_flow_review_img_abstain: false   # 图像弃权不拦，只拦明确反对
+    # 12-06 Sheldon 卡上批（GM4「写入并升级，重放后报」）：三项脉经开，缺省关（CV4 #2525／#2602 A/B，脉经放错字 23→20、千干 1:24:11:13 修好）
+    pure_meaning_pairs: ["千干"]   # 千/干 牵涉时机器通道不放、落审（cv #2602）
+    context_lib_dissent_gap_book: 0.02   # context 通道库形互证书层门槛（cv #2525，修 1:54:4:11 冐/胃）
+    ref_ctx_lib_dissent: true   # ref_ctx 放行也做库形互证（cv #2525，修 1:60:7:20 大/太）
+    # 12-10 删 ref_error_table {榖: 穀}：本书榖 45／穀 41 都是真刻（CV0 bcff7513），表项不适用（Book T13）
+    ref_carved_pairs: "𮮲鼻>𮮲,補𥙷>補,𦙄匈>𦙄"   # 12-10 MJ：异体对按刻形取机器字（12-09 3–6 册 𮮲14、補10、𦙄8 格 1× 逐格看图全＝机器字，批 MJ-ai-1209-v36-vp／relevel；人裁 𮮲7:鼻1）；只影响以后重跑
+    in_name_ok_words: ["千金"]   # Sheldon 12-11 20:49Z 批：书名《千金》里的字（千干纯文意对）可按文意放行（GM3 manager 465725e 机制）
+  context_decide:
+    alt_columns: true   # 上下文通道也看备选列（cv #1749）
+  # 备选格走逐格裁法，裁框收到墨、框外涂白，否则带进邻字（cv #1749，01 399→353）
+  cell_shrink:
+    manual_ink_fit: true
+  # 5a 相似度模型：本书模型 glyph_sim_maijing（第1册人审刻例微调 base_v1，11-29 CV3 核、用户点头上架）收到书层，各册不再写（CV0 12-06，原第2册册层同值）。
+  # 12-06 CV0 删 glyph_match 旧值（near_shape／kNN／共识六键，12-01 为保指纹写的）：按开关审计（12-05）吃 cv 新缺省；第1、2册已出 v0.1，只标过期不重跑。
+  glyph_match:
+    sim_model:
+      path: models/glyph_sim_maijing/model.pt
+      fuse: mean
+
+# ── 版框框型规则（2026-11-23 CV1；cv #1813，layout-gold 79 页验证）──────────────────────────────
+# 框型是书的版式，不逐页猜：算法只量外框位置和粗细。frame_layers 也被 column_warp／row_boundaries 读。
+# side_frame：纸边侧（远离版心、有外框）按页码奇偶；靠版心一侧没有外框。outer_gap（实测先验）不许写在这里，按册写在 books/*.yaml 里。

@@ -1,0 +1,33 @@
+{
+ "corpus_version": 2,
+ "created": "2026-11-28",
+ "built_with": {
+  "cv_version": "0.9.10",
+  "cv_commit": "1ffb6a6"
+ },
+ "note": "第2册补文本 maijing_kanripo_sbck_2.txt（Kanripo 缺两个半叶按维基补正文；第1册仍钉 v1）MJ 11-28，CV0 同意",
+ "base": 35,
+ "items": [
+  {
+   "group": "reference",
+   "root": "ws",
+   "path": "corpus/maijing_kanripo_sbck.txt",
+   "size": 221696,
+   "sha256": "ae00e58620749b52f90fbadd631b3649e172fe526051670983dcc8f89986c42e"
+  },
+  {
+   "group": "reference",
+   "root": "ws",
+   "path": "corpus/maijing_kanripo_sbck_2.txt",
+   "size": 223124,
+   "sha256": "5857cfe4940a84838ef720edfc9ac9a8689dafaa965a7b3df36125d79c099636"
+  },
+  {
+   "group": "reference",
+   "root": "ws",
+   "path": "corpus/maijing_wikisource.txt",
+   "size": 205160,
+   "sha256": "56f62120a0cfda608ea1a882e96f6d85ba92b063e6863cc033dae7ae7f4fdcd2"
+  }
+ ]
+}

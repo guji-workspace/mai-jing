@@ -6,7 +6,8 @@ data_full/
 # 源件（PDF）只放本机，根在 Commons
 source/
 # 产物、缓存、派生库
-output/
+output/*
+!output/glyph_store/
 products/
 products_snap/
 # launch prepare 取包的沙箱（guji feedback launch prepare），可再取
@@ -25,3 +26,5 @@ perf/
 # seg pin 草稿与 seg_pins_check 输出（本机临时）
 seg-pin/
 seg_pins_check_out/
+# 单字决定的本机缓存（真源在中心库 text_decision，db pull 拉、db push 推）
+feedback/decisions/

@@ -1,0 +1,26 @@
+{
+ "corpus_version": 1,
+ "created": "2026-11-25",
+ "built_with": {
+  "cv_version": "0.9.2",
+  "cv_commit": "3bc1da1"
+ },
+ "note": "",
+ "base": 35,
+ "items": [
+  {
+   "group": "reference",
+   "root": "ws",
+   "path": "corpus/maijing_kanripo_sbck.txt",
+   "size": 221696,
+   "sha256": "ae00e58620749b52f90fbadd631b3649e172fe526051670983dcc8f89986c42e"
+  },
+  {
+   "group": "reference",
+   "root": "ws",
+   "path": "corpus/maijing_wikisource.txt",
+   "size": 205160,
+   "sha256": "56f62120a0cfda608ea1a882e96f6d85ba92b063e6863cc033dae7ae7f4fdcd2"
+  }
+ ]
+}

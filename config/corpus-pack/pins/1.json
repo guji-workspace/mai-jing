@@ -1,0 +1,41 @@
+{
+ "rows": [
+  {
+   "n": 1,
+   "global": 35,
+   "book": 1,
+   "vol": null,
+   "date": "2026-12-06",
+   "note": "迁移：原 corpus: 1",
+   "legacy_token": true
+  },
+  {
+   "n": 2,
+   "global": 38,
+   "book": 1,
+   "vol": null,
+   "date": "2026-12-06",
+   "note": ""
+  },
+  {
+   "n": 3,
+   "global": 38,
+   "book": 3,
+   "vol": null,
+   "date": "2026-12-13",
+   "note": "GUJI-789 册名统一：maijing_yolo_alt_cells 的 vol 01→1，读出内容逐字节不变",
+   "same_output_as": 2,
+   "same_output_paths": [
+    "ws:corpus/maijing_kanripo_sbck_2.txt"
+   ]
+  },
+  {
+   "n": 4,
+   "global": 51,
+   "book": 3,
+   "vol": null,
+   "date": "2026-12-27",
+   "note": "v0.12.47 重跑：底库改钉 b51（消 CorpusDrift）"
+  }
+ ]
+}

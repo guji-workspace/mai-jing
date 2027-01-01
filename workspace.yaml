@@ -7,3 +7,4 @@ glyph_lib:
     - {from: 995ejelvk0, scope: human+auto}
   # 放行格回库（OCR 建议，2026-11-18）：补 match_ref 通道，每字最多 3 例
   auto_backfill: {channels: [rare_ref, witness3, match_ref], cap: 3}
+storage: git   # 书仓为真源（12-31）；去掉这行回 D1 模式
